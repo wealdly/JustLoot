@@ -1,8 +1,22 @@
 # Build artifacts
 dist/
 
+# Python bytecode caches (tools/*.py)
+__pycache__/
+*.pyc
+.venv/
+
 # Development files
 .luarc.json
-.claude/
 .vscode/
 *.code-workspace
+
+# luacheck binary: dev-only, not committed. tools/check.ps1 also finds ..\JustAC\tools\luacheck.exe.
+tools/luacheck.exe
+
+# Local dated backups of source files
+*.bak-*
+
+# Claude Code session files and private instructions (per machine).
+.claude/
+CLAUDE.md

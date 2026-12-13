@@ -13,3 +13,9 @@ ignore:
     - README.md
     - CHANGELOG.md
     - build.ps1
+    - AGENTS.md
+    - Documentation
+    - tools
+    - .luacheckrc
+    - UNRELEASED.md
+    - tests
