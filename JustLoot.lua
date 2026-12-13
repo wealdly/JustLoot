@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- Copyright (C) 2024-2025 wealdly
 -- Frame-batched auto-loot for WoW Retail 12.0+
-local ADDON_VERSION = "1.14.0"
+local ADDON_VERSION = "1.15.0"
 
 -- Localize frequently called globals for speed
 local GetNumLootItems = GetNumLootItems
