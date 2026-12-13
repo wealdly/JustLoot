@@ -765,9 +765,9 @@ local OPTIONS = {
     { key = "autoConfirmBind", cmd = "autobind", default = true,
       label = "Auto-confirm Bind-on-Pickup", short = "auto-confirm BoP",
       tooltip = "Skips the \"this will bind to you\" popup." },
-    { key = "autoConfirmRoll", cmd = "autoroll", default = true,
+    { key = "autoConfirmRoll", cmd = "autoroll", default = false,
       label = "Auto-confirm loot rolls", short = "auto-confirm loot rolls",
-      tooltip = "Skips the confirmation popup on Need/Greed/Disenchant rolls." },
+      tooltip = "Skips the confirmation popup on Need/Greed/Disenchant rolls. Off by default: that popup is your chance to back out of a misclicked roll on an item that binds to you. Needs Enable auto-loot on." },
     { key = "closeUnlootable", cmd = "autoclose", default = true,
       label = "Close when only unlootable items remain", short = "auto-close leftovers",
       tooltip = "Closes the loot window once only items you can't take are left: quest items you already carry, or items still being rolled on (rolls continue normally)." },
@@ -809,6 +809,15 @@ local function HandleEvent(self, event, ...)
     if event == "PLAYER_LOGIN" then
         if type(JustLootSettings) ~= "table" then
             JustLootSettings = {}
+        end
+        -- Auto-confirm rolls used to default on, and login wrote that default into the saved
+        -- settings, so a saved true can't be told from a choice: turn it off once.
+        if not JustLootSettings.rollConfirmReset then
+            JustLootSettings.rollConfirmReset = true
+            if JustLootSettings.autoConfirmRoll then
+                JustLootSettings.autoConfirmRoll = false
+                print("|cff00ff00JustLoot|r auto-confirm loot rolls is now off by default and was turned off. Turn it back on with /jl autoroll or in the options.")
+            end
         end
         for _, o in ipairs(OPTIONS) do
             if JustLootSettings[o.key] == nil then
@@ -912,7 +921,7 @@ local function HandleEvent(self, event, ...)
         end
     elseif event == "CONFIRM_LOOT_ROLL" or event == "CONFIRM_DISENCHANT_ROLL" then
         -- Both use Blizzard's CONFIRM_LOOT_ROLL popup.
-        if JustLootSettings and JustLootSettings.autoConfirmRoll then
+        if JustLootSettings and JustLootSettings.enabled and JustLootSettings.autoConfirmRoll then
             local rollID, rollType = ...
             if rollID then
                 ConfirmLootRoll(rollID, rollType)

@@ -9,7 +9,7 @@ Maximum speed auto-loot addon for World of Warcraft Retail (12.0+).
 - **Sound debounce** — First loot sweep plays natural pickup sounds; retries are silenced to prevent stuttering
 - **Error suppression** — UI error messages and sounds hidden during auto-loot (restored on completion)
 - **Auto-confirm BoP** — Automatically confirms Bind-on-Pickup loot dialogs
-- **Auto-confirm rolls** — Automatically confirms loot roll dialogs
+- **Auto-confirm rolls** (optional, off by default) — Confirms loot roll dialogs for you; turn it on with `/jl autoroll`
 - **Skip key** — Hold your loot toggle key (Shift by default) to bypass auto-loot on demand
 - **Stall detection** — Falls back to the default loot frame after 0.5s if items can't be picked up
 - **Zero config** — Works out of the box with sensible defaults
@@ -21,7 +21,7 @@ Maximum speed auto-loot addon for World of Warcraft Retail (12.0+).
 | `/jl` or `/justloot` | Show help |
 | `/jl toggle` | Enable/disable auto-loot |
 | `/jl autobind` | Toggle auto-confirm Bind-on-Pickup |
-| `/jl autoroll` | Toggle auto-confirm loot rolls |
+| `/jl autoroll` | Toggle auto-confirm loot rolls (off by default) |
 | `/jl mutesounds` | Toggle debouncing loot SFX on retries |
 | `/jl debugsounds` | Log sound IDs during loot (for development) |
 | `/jl status` | Show all current settings |

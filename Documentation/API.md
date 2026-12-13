@@ -23,8 +23,10 @@ Consumer: JustFix `Fixes/QuickLoot.lua` (`JustLootState()`), which waits while i
 ### `JustLootSettings` (SavedVariables)
 
 Keys and defaults come from the `OPTIONS` table: `enabled`, `autoConfirmBind`,
-`autoConfirmRoll`, `closeUnlootable`, `muteSounds` (all default on), `debugSounds`, `probe`
-(default off). No other addon reads them.
+`closeUnlootable`, `muteSounds` (all default on), `autoConfirmRoll`, `debugSounds`, `probe`
+(default off). `rollConfirmReset` is not an option: it marks that the one-time reset of
+`autoConfirmRoll` to off has run (installs from before it defaulted off all held a saved
+`true`). No other addon reads them.
 
 ## What JustLoot calls (optional, JustJunk)
 
