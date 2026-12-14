@@ -2,6 +2,13 @@
 
 All notable changes to JustLoot will be documented in this file.
 
+## [1.16.0] - 2026-12-14
+
+### Options
+- Auto-confirm Bind-on-Pickup now also needs Enable auto-loot on, like auto-confirm loot rolls: with auto-loot off, JustLoot leaves every loot popup to you.
+- Loot pickup sounds are always quieted while JustLoot retries a loot; the "Debounce loot sounds" option and `/jl mutesounds` are gone.
+- Removed the sound-logging and timing-probe debug options from the options panel, and the `/jl debugsounds` command.
+
 ## [1.15.0] - 2026-12-13
 
 ### Options
