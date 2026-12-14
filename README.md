@@ -22,8 +22,6 @@ Maximum speed auto-loot addon for World of Warcraft Retail (12.0+).
 | `/jl toggle` | Enable/disable auto-loot |
 | `/jl autobind` | Toggle auto-confirm Bind-on-Pickup |
 | `/jl autoroll` | Toggle auto-confirm loot rolls (off by default) |
-| `/jl mutesounds` | Toggle debouncing loot SFX on retries |
-| `/jl debugsounds` | Log sound IDs during loot (for development) |
 | `/jl status` | Show all current settings |
 
 ## Installation

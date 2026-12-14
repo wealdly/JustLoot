@@ -724,7 +724,7 @@ local function OnUpdateBody(self, elapsed)
             return
         end
         BeginLootSweep()
-        if JustLootSettings.muteSounds and not lootSoundsMuted then
+        if not lootSoundsMuted then
             SetSoundsMuted(LOOT_SOUND_FILES, true)
             lootSoundsMuted = true
         end
@@ -744,40 +744,22 @@ local function OnUpdateHandler(self, elapsed)
     Timed(OnUpdateBody, self, elapsed)
 end
 
--- Debug hooks - log PlaySound/PlaySoundFile calls during loot for ID discovery.
--- Enable with /jl debugsounds, then loot something to see which IDs fire.
-hooksecurefunc("PlaySound", function(soundKitID, channel)
-    if looting and JustLootSettings and JustLootSettings.debugSounds then
-        print("|cff00ff00JustLoot|r [sound] PlaySound id=" .. tostring(soundKitID) .. " channel=" .. tostring(channel))
-    end
-end)
-hooksecurefunc("PlaySoundFile", function(soundFile, channel)
-    if looting and JustLootSettings and JustLootSettings.debugSounds then
-        print("|cff00ff00JustLoot|r [sound] PlaySoundFile file=" .. tostring(soundFile) .. " channel=" .. tostring(channel))
-    end
-end)
-
 -- Single source of truth: drives defaults, the options panel, and /jl commands.
+-- panel = false keeps a maintainer tool out of the options panel (slash command only).
 local OPTIONS = {
     { key = "enabled", cmd = "toggle", default = true,
       label = "Enable auto-loot", short = "auto-loot",
       tooltip = "Master switch. Loots in small batches each frame, without opening Blizzard's loot window when your bags have room for everything." },
     { key = "autoConfirmBind", cmd = "autobind", default = true,
       label = "Auto-confirm Bind-on-Pickup", short = "auto-confirm BoP",
-      tooltip = "Skips the \"this will bind to you\" popup." },
+      tooltip = "Skips the \"this will bind to you\" popup. Needs Enable auto-loot on." },
     { key = "autoConfirmRoll", cmd = "autoroll", default = false,
       label = "Auto-confirm loot rolls", short = "auto-confirm loot rolls",
       tooltip = "Skips the confirmation popup on Need/Greed/Disenchant rolls. Off by default: that popup is your chance to back out of a misclicked roll on an item that binds to you. Needs Enable auto-loot on." },
     { key = "closeUnlootable", cmd = "autoclose", default = true,
       label = "Close when only unlootable items remain", short = "auto-close leftovers",
       tooltip = "Closes the loot window once only items you can't take are left: quest items you already carry, or items still being rolled on (rolls continue normally)." },
-    { key = "muteSounds", cmd = "mutesounds", default = true,
-      label = "Debounce loot sounds", short = "debounce loot SFX",
-      tooltip = "Suppresses duplicate item pickup sounds while auto-looting." },
-    { key = "debugSounds", cmd = "debugsounds", default = false,
-      label = "Debug: log sounds during loot", short = "debug sounds",
-      tooltip = "Prints every sound fired while looting, for FileDataID discovery." },
-    { key = "probe", cmd = "probe", default = false,
+    { key = "probe", cmd = "probe", default = false, panel = false,
       label = "Debug: loot & bag sort timing probe", short = "loot/sort timing probe",
       tooltip = "After each loot or bag sort, prints frame times, the events and busiest addons in the worst frame, and the time JustLoot itself spent." },
 }
@@ -791,10 +773,12 @@ local function BuildOptionsPanel()
     if settingsCategory or not Settings or not Settings.RegisterAddOnSetting then return end
     local category = Settings.RegisterVerticalLayoutCategory("JustLoot")
     for _, o in ipairs(OPTIONS) do
-        local setting = Settings.RegisterAddOnSetting(
-            category, "JustLoot_" .. o.key, o.key, JustLootSettings,
-            Settings.VarType.Boolean, o.label, o.default)
-        Settings.CreateCheckbox(category, setting, o.tooltip)
+        if o.panel ~= false then
+            local setting = Settings.RegisterAddOnSetting(
+                category, "JustLoot_" .. o.key, o.key, JustLootSettings,
+                Settings.VarType.Boolean, o.label, o.default)
+            Settings.CreateCheckbox(category, setting, o.tooltip)
+        end
     end
     if Settings.SetOnValueChangedCallback then
         Settings.SetOnValueChangedCallback("JustLoot_enabled", function()
@@ -819,6 +803,9 @@ local function HandleEvent(self, event, ...)
                 print("|cff00ff00JustLoot|r auto-confirm loot rolls is now off by default and was turned off. Turn it back on with /jl autoroll or in the options.")
             end
         end
+        -- Former options: loot sounds are now always muted on retries, and the sound log is gone.
+        JustLootSettings.muteSounds = nil
+        JustLootSettings.debugSounds = nil
         for _, o in ipairs(OPTIONS) do
             if JustLootSettings[o.key] == nil then
                 JustLootSettings[o.key] = o.default
@@ -912,7 +899,7 @@ local function HandleEvent(self, event, ...)
             self:SetScript("OnUpdate", OnUpdateHandler)
         end
     elseif event == "LOOT_BIND_CONFIRM" then
-        if JustLootSettings and JustLootSettings.autoConfirmBind then
+        if JustLootSettings and JustLootSettings.enabled and JustLootSettings.autoConfirmBind then
             local slot = ...
             if slot then
                 ConfirmLootSlot(slot)

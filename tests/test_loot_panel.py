@@ -172,8 +172,7 @@ def main():
     lua = lua51.LuaRuntime(unpack_returned_tuples=True)
     lua.execute(ENV)
     g = lua.globals()
-    g.JustLootSettings = lua.table_from({"enabled": True, "closeUnlootable": True, "autoConfirmBind": True,
-                                       "muteSounds": False})
+    g.JustLootSettings = lua.table_from({"enabled": True, "closeUnlootable": True, "autoConfirmBind": True})
     lua.eval("function(path) return assert(loadfile(path))('JustLoot', {}) end")(
         os.path.join(ROOT, "JustLoot.lua"))
     failures = []

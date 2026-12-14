@@ -23,8 +23,9 @@ Consumer: JustFix `Fixes/QuickLoot.lua` (`JustLootState()`), which waits while i
 ### `JustLootSettings` (SavedVariables)
 
 Keys and defaults come from the `OPTIONS` table: `enabled`, `autoConfirmBind`,
-`closeUnlootable`, `muteSounds` (all default on), `autoConfirmRoll`, `debugSounds`, `probe`
-(default off). `rollConfirmReset` is not an option: it marks that the one-time reset of
+`closeUnlootable` (all default on), `autoConfirmRoll`, `probe` (default off; `/jl probe`
+only, not in the options panel). Login deletes the former `muteSounds` and `debugSounds`
+keys. `rollConfirmReset` is not an option: it marks that the one-time reset of
 `autoConfirmRoll` to off has run (installs from before it defaulted off all held a saved
 `true`). No other addon reads them.
 
@@ -58,8 +59,8 @@ All from code; none of it is verified in game by an agent.
    ends in the one-at-a-time check instead of a sweep.
 3. **Sweep**: scan up to 12 slots per frame into a queue of unlocked slots ordered money,
    quest, value (high first), then higher slot first; request up to 3 per frame, re-checking
-   slot type, link and lock. Later sweeps run every response window; with `muteSounds` the
-   pickup sound files are muted from the second sweep on.
+   slot type, link and lock. Later sweeps run every response window; the pickup sound
+   files are muted from the second sweep on.
 4. **Finish**: nothing left, or `LOOT_SLOT_CLEARED` leaves nothing: stop and `CloseLoot()`.
    Only locked slots left: with `closeUnlootable` stop and close, else stop `"unlootable"`.
    This leftover rule is applied on the `LOOT_SLOT_CLEARED` that leaves only locked slots, not

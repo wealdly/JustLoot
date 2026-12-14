@@ -92,7 +92,7 @@ function Open(slots, closeUnlootable)
     Fire("LOOT_CLOSED") -- end whatever the previous timeline left running
     loot, numSlots, ownRequests, closedAt, now = {}, #slots, 0, false, 0
     for i, s in ipairs(slots) do loot[i] = { locked = s[1], quest = s[2] } end
-    JustLootSettings = { enabled = true, closeUnlootable = closeUnlootable, muteSounds = false }
+    JustLootSettings = { enabled = true, closeUnlootable = closeUnlootable }
     Fire("LOOT_READY", true)
     Fire("LOOT_OPENED", true)
 end

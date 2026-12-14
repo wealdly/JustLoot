@@ -54,8 +54,9 @@ function Roll(event, enabled, autoRoll)
     scripts.OnEvent(frame, event, 7, 1)
     return confirmed
 end
-function Bind()
+function Bind(enabled)
     bindConfirmed = 0
+    if enabled ~= nil then JustLootSettings.enabled = enabled end
     scripts.OnEvent(frame, "LOOT_BIND_CONFIRM", 1)
     return bindConfirmed
 end
@@ -100,6 +101,10 @@ def main():
         check(g.Roll(event, True, True) == 1, f"{event}: on + enabled should confirm")
         check(g.Roll(event, True, False) == 0, f"{event}: off must leave the popup to the player")
         check(g.Roll(event, False, True) == 0, f"{event}: must do nothing while JustLoot is disabled")
+
+    lua.execute("JustLootSettings.autoConfirmBind = true")
+    check(g.Bind(True) == 1, "bind-on-pickup: on + enabled should confirm")
+    check(g.Bind(False) == 0, "bind-on-pickup: must do nothing while JustLoot is disabled")
 
     print("PASS" if not failures else f"{failures} failure(s)")
     return 1 if failures else 0

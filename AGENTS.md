@@ -66,7 +66,7 @@ duplicate them here.
   plus Lua 5.1 compile limits. Add no errors or warnings.
 - Agents cannot drive the game client, so in-game behavior stays unverified until the player
   checks it. After deploying, say so and name what would confirm it: `/jl status` for
-  settings, `/jl probe` for loot and bag-sort timing, `/jl debugsounds` for sound IDs, and a
+  settings, `/jl probe` for loot and bag-sort timing, and a
   real loot with full bags or a rolled item for the stall and leftover paths.
 
 ## Read only what the task needs
